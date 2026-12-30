@@ -29,7 +29,7 @@ concurrency:
 jobs:
   sync:
     name: Sync skills to Codex format
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
         with:
